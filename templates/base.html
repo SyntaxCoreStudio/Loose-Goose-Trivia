@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{% block title %}Loose Goose Trivia{% endblock %}</title>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='css/style.css') }}"
+    />
+  </head>
+  <body>
+    <div class="page-shell">
+      <!-- Top horizontal run + rounded top-right corner -->
+    <svg
+      class="stripe-corner"
+      viewBox="0 0 1440 420"
+      preserveAspectRatio="none"
+      aria-hidden="true"
+    >
+      <!-- Top/Outer stripe: Soft Blue -->
+      <path
+        d="M 0 105 H 1245 Q 1385 105 1385 245 V 420"
+        fill="none"
+        stroke="#7b9cb0"
+        stroke-width="26"
+      />
+      <!-- Middle stripe: Warm Gold -->
+      <path
+        d="M 0 139 H 1245 Q 1351 139 1351 245 V 420"
+        fill="none"
+        stroke="#f2c166"
+        stroke-width="26"
+      />
+      <!-- Bottom/Inner stripe: Coral -->
+      <path
+        d="M 0 173 H 1245 Q 1317 173 1317 245 V 420"
+        fill="none"
+        stroke="#e88d72"
+        stroke-width="26"
+      />
+    </svg>
+
+      <header class="site-header">
+        <div class="nav-container">
+          <a href="{{ url_for('home') }}" class="logo-area">
+            <img
+              src="{{ url_for('static', filename='images/LGTlogo.JPEG') }}"
+              alt="Loose Goose Trivia Co. Logo"
+              class="logo-img"
+            />
+          </a>
+
+          <nav class="nav-links">
+            <a href="{{ url_for('home') }}">Home</a>
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('services') }}">Services</a>
+            <a href="{{ url_for('gallery') }}">Gallery</a>
+            <a href="{{ url_for('contact') }}">Contact Us!</a>
+          </nav>
+        </div>
+      </header>
+
+      <main class="main-content">{% block content %}{% endblock %}</main>
+
+      <footer class="site-footer">
+        <p>
+          &copy; 2026 Loose Goose Trivia. Brisbane's most local, fun and silly
+          trivia.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>
