@@ -112,6 +112,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 25px;
+  align-items: center;
   background: rgba(253, 246, 226, 0.92);
   padding: 10px 25px;
   border-radius: 50px;
@@ -127,6 +128,29 @@ body {
 
 .nav-links a:hover {
   color: var(--accent-orange);
+}
+
+/* Hamburger controls */
+.nav-toggle {
+  display: none;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+  width: 28px;
+  height: 20px;
+  cursor: pointer;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 100%;
+  background-color: var(--text-color);
+  border-radius: 2px;
+  transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
 /* Right padding keeps text clear of the right-edge vertical stripes */
@@ -159,19 +183,6 @@ body {
   height: 220px;
   border-radius: 50%;
   object-fit: cover;
-}
-
-/* Stack cleanly on small mobile screens */
-@media (max-width: 768px) {
-  .intro-split {
-    flex-direction: column;
-    text-align: center;
-  }
-
-  .intro-split img {
-    width: 180px;
-    height: 180px;
-  }
 }
 
 .hero-section h1 {
@@ -279,10 +290,16 @@ body {
   margin-top: 60px;
 }
 
+/* Mobile view */
 @media (max-width: 768px) {
-  .stripe-corner,
   .page-shell::after {
     display: none;
+  }
+
+  /* Keeps the top horizontal portion of the stripes visible without running down the page */
+  .stripe-corner {
+    height: 200px;
+    width: 100%;
   }
 
   .site-header {
@@ -290,18 +307,72 @@ body {
   }
 
   .logo-img {
-    height: 130px;
-    width: 130px;
+    height: 110px;
+    width: 110px;
+  }
+
+  .hamburger {
+    display: flex;
+    box-sizing: content-box;
+    padding: 20px;
+    border-radius: 50px;
+    background-color: rgba(253, 246, 226, 0.95);
   }
 
   .nav-links {
-    gap: 14px;
-    padding: 8px 16px;
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 0;
+    border-radius: 18px;
+    background-color: rgba(253, 246, 226, 0.98);
   }
 
-  .main-content,
+  .nav-links a {
+    padding: 12px 20px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+  }
+
+  .nav-links a:first-child {
+    border-top: none;
+  }
+
+  .nav-toggle:checked ~ .nav-links {
+    display: flex;
+  }
+
+  .nav-toggle:checked + .hamburger span:nth-child(1) {
+    transform: translateY(8.5px) rotate(45deg);
+  }
+
+  .nav-toggle:checked + .hamburger span:nth-child(2) {
+    opacity: 0;
+  }
+
+  .nav-toggle:checked + .hamburger span:nth-child(3) {
+    transform: translateY(-8.5px) rotate(-45deg);
+  }
+
+  .main-content {
+    max-width: 100%;
+    margin: 24px auto;
+    padding: 0 20px;
+  }
+
   .site-footer {
-    padding-left: 20px;
-    padding-right: 20px;
+    padding: 24px 20px;
+    margin-top: 40px;
+  }
+
+  .intro-split {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .intro-split img {
+    width: 180px;
+    height: 180px;
   }
 }

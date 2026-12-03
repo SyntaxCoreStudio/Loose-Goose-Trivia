@@ -41,15 +41,27 @@
       />
     </svg>
 
-      <header class="site-header">
+<header class="site-header">
         <div class="nav-container">
           <a href="{{ url_for('home') }}" class="logo-area">
             <img
-              src="{{ url_for('static', filename='images/LGTlogo.JPEG') }}"
+              src="{{ url_for('static', filename='images/LGTlogo.png') }}"
               alt="Loose Goose Trivia Co. Logo"
               class="logo-img"
             />
           </a>
+
+          <input
+            type="checkbox"
+            id="nav-toggle"
+            class="nav-toggle"
+            aria-label="Toggle navigation menu"
+          />
+          <label for="nav-toggle" class="hamburger" aria-hidden="true">
+            <span></span>
+            <span></span>
+            <span></span>
+          </label>
 
           <nav class="nav-links">
             <a href="{{ url_for('home') }}">Home</a>
